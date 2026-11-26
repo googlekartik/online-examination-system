@@ -1,529 +1,485 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3789118187689878"
-     crossorigin="anonymous"></script>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://unpkg.com/tailwindcss@^1.0/dist/tailwind.min.css" rel="stylesheet">
-    <title>CBSE</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBSE — Examination Management System | Kendriya Vidyalaya Sangathan</title>
+<meta name="description" content="Online Examination Management System — CBSE / Kendriya Vidyalaya Sangathan. Results, notes, online tests for Class 10, 11 and 12.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b14; --bg2:#0b1220; --card:rgba(255,255,255,.045); --card-border:rgba(255,255,255,.09);
+    --text:#e8edf7; --muted:#9aa7c2; --accent:#f59e0b; --accent2:#38bdf8; --accent3:#818cf8;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Animated background ---------- */
+  .bg-glow{position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(700px 420px at 12% -5%, rgba(56,189,248,.16), transparent 60%),
+    radial-gradient(800px 500px at 88% 8%, rgba(129,140,248,.14), transparent 60%),
+    radial-gradient(600px 500px at 50% 110%, rgba(245,158,11,.10), transparent 60%),
+    linear-gradient(180deg,#070b14 0%,#0b1220 55%,#070b14 100%)}
+  .bg-grid{position:fixed;inset:0;z-index:-1;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+            mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,11,20,.78);border-bottom:1px solid var(--card-border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{width:48px;height:48px;flex:none;filter:drop-shadow(0 4px 14px rgba(245,158,11,.35))}
+  .brand h1{font-size:15px;font-weight:800;letter-spacing:.04em;line-height:1.25}
+  .brand small{display:block;font-size:11px;font-weight:600;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}
+  nav ul{display:flex;gap:6px;list-style:none;flex-wrap:wrap}
+  nav a{padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);transition:all .25s}
+  nav a:hover{color:#fff;background:rgba(255,255,255,.08);transform:translateY(-1px)}
+  nav a.cta{background:linear-gradient(135deg,var(--accent),#f97316);color:#14100a}
+  nav a.cta:hover{box-shadow:0 8px 24px rgba(245,158,11,.35)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:84px 0 60px;text-align:center;position:relative}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border:1px solid var(--card-border);border-radius:999px;background:var(--card);font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  .hero h2{font-size:clamp(34px,6vw,62px);font-weight:900;line-height:1.08;margin:22px auto 16px;max-width:900px}
+  .grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3),var(--accent));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradmove 7s linear infinite}
+  @keyframes gradmove{to{background-position:220% 0}}
+  .hero p{color:var(--muted);max-width:720px;margin:0 auto 30px;font-size:16.5px}
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;font-weight:700;font-size:14.5px;transition:all .25s;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),#f97316);color:#171106}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(245,158,11,.35)}
+  .btn-ghost{background:var(--card);border-color:var(--card-border);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+  .hero-stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+  .stat{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:16px 24px;min-width:150px}
+  .stat b{font-size:22px;font-weight:800;display:block}
+  .stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0}
+  .sec-head{text-align:center;margin-bottom:40px}
+  .sec-head .kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .sec-head h3{font-size:clamp(26px,4vw,38px);font-weight:800;margin:8px 0 10px}
+  .sec-head p{color:var(--muted);max-width:680px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:26px;transition:transform .3s,border-color .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.2);box-shadow:0 20px 44px rgba(0,0,0,.45)}
+  .grid{display:grid;gap:20px}
+  .grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .grid-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+  /* About */
+  .about-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+  @media(max-width:820px){.about-wrap{grid-template-columns:1fr}}
+  .about-img{border-radius:var(--radius);overflow:hidden;border:1px solid var(--card-border);position:relative}
+  .about-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .about-img:hover img{transform:scale(1.05)}
+  .about-txt h4{font-size:22px;font-weight:800;margin-bottom:12px}
+  .about-txt p{color:var(--muted);margin-bottom:14px}
+
+  /* Faculty / people */
+  .person{text-align:center}
+  .person .avatar{width:104px;height:104px;border-radius:50%;margin:0 auto 14px;object-fit:cover;border:3px solid rgba(245,158,11,.55);padding:3px;background:var(--bg2)}
+  .person .initial{width:104px;height:104px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#171106;background:linear-gradient(135deg,var(--accent),var(--accent2));border:3px solid rgba(255,255,255,.18)}
+  .person h4{font-size:17px;font-weight:800}
+  .person .role{color:var(--accent);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:4px 0 8px}
+  .person p{color:var(--muted);font-size:14px}
+
+  /* Notes / tests link cards */
+  .link-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px}
+  .link-card b{font-size:15px}
+  .link-card span{color:var(--muted);font-size:12.5px;display:block}
+  .arrow{width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid var(--card-border);transition:all .25s;font-weight:800}
+  .link-card:hover .arrow{background:linear-gradient(135deg,var(--accent),#f97316);color:#171106;transform:rotate(-38deg)}
+  .class-label{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin:26px 0 12px}
+
+  /* Video */
+  .video-wrap{border-radius:var(--radius);overflow:hidden;border:1px solid var(--card-border);background:#000}
+  video{width:100%;display:block;max-height:520px;object-fit:cover}
+
+  /* Marquee */
+  .marquee{overflow:hidden;border-top:1px solid var(--card-border);border-bottom:1px solid var(--card-border);padding:14px 0;background:rgba(255,255,255,.02)}
+  .marquee-track{display:flex;gap:48px;white-space:nowrap;animation:scroll 26s linear infinite;font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--muted);text-transform:uppercase}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .marquee-track span b{color:var(--accent)}
+
+  /* Reveal animation */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* Footer */
+  footer{border-top:1px solid var(--card-border);padding:44px 0 30px;background:rgba(255,255,255,.015)}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  .foot p{color:var(--muted);font-size:14px;max-width:420px}
+  .foot-links{display:flex;gap:8px;flex-wrap:wrap}
+  .foot-links a{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--card-border);font-size:13px;font-weight:600;transition:all .25s}
+  .foot-links a:hover{background:rgba(255,255,255,.1)}
+  .copy{text-align:center;color:var(--muted);font-size:13px;margin-top:30px;border-top:1px solid var(--card-border);padding-top:20px}
+</style>
 </head>
 <body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
 
-    <header class="text-gray-600 body-font">
-        <div class="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center">
-          <a class="flex title-font font-medium items-center text-gray-900 mb-4 md:mb-0">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-10 h-10 text-white p-2 bg-indigo-500 rounded-full" viewBox="0 0 24 24">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
-            </svg>
-            <span class="ml-3 text-xl">EXAMINATION MANEGEMENT SYSTEM </span>
-          </a>
-             <button
-        class="md:ml-auto md:mr-auto flex flex-wrap items-center text-base justify-center">
-        <a href=""
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <!-- KVS-style crest logo -->
+      <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="KVS Logo">
+        <path d="M32 3 L56 10 V30 C56 45 46 55 32 61 C18 55 8 45 8 30 V10 Z" fill="#0b1220" stroke="#f59e0b" stroke-width="2.5"/>
+        <path d="M32 9 L50 14.5 V30 C50 41.5 42.5 49.5 32 54.5 C21.5 49.5 14 41.5 14 30 V14.5 Z" fill="rgba(245,158,11,.08)"/>
+        <path d="M22 40 C26 37 29 36.5 32 38 C35 36.5 38 37 42 40 V26 C38 23.5 35 23 32 24.5 C29 23 26 23.5 22 26 Z" fill="#38bdf8" opacity=".9"/>
+        <path d="M32 24.5 V38" stroke="#0b1220" stroke-width="1.6"/>
+        <circle cx="32" cy="19" r="3.2" fill="#f59e0b"/>
+        <path d="M24 45.5 H40" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <h1>EXAMINATION MANAGEMENT SYSTEM<small>Kendriya Vidyalaya Sangathan · CBSE</small></h1>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About CBSE</a></li>
+        <li><a href="#faculty">Faculties</a></li>
+        <li><a href="#notes">Notes</a></li>
+        <li><a href="#tests">Online Tests</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a class="cta" href="https://cbseresults.nic.in/" target="_blank" rel="noopener">Results</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-             class="inline-flex items-center bg-gray-100 border-0 py-1 px-3 focus:outline-none hover:bg-gray-200 rounded text-base mt-5 md:mt-0">RESULT OF 2021 </a>
-          <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-1" viewBox="0 0 24 24">
-            <path d="M5 12h14M12 5l7 7-7 7"></path>
+<!-- ================= HERO ================= -->
+<div class="hero container" id="home">
+  <span class="badge"><span class="dot"></span> Kendriya Vidyalaya Sangathan · CBSE</span>
+  <h2>Online <span class="grad">Examination</span><br>Management System</h2>
+  <p>Results, study notes and online tests for Class 10, 11 and 12 — one place for every Kendriya Vidyalaya student. Learn, practise and check your results online.</p>
+  <div class="hero-btns">
+    <a class="btn btn-primary" href="https://cbseresults.nic.in/" target="_blank" rel="noopener">Check Results →</a>
+    <a class="btn btn-ghost" href="#tests">Take Online Test</a>
+    <a class="btn btn-ghost" href="#notes">Study Notes</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><b>1,138</b><span>Kendriya Vidyalayas</span></div>
+    <div class="stat"><b>3,011</b><span>Government Schools</span></div>
+    <div class="stat"><b>16,741</b><span>Independent Schools</span></div>
+    <div class="stat"><b>595</b><span>Jawahar Navodaya Vidyalayas</span></div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Kendriya Vidyalaya Sangathan</span><span><b>·</b></span><span>Central Board of Secondary Education</span><span><b>·</b></span><span>Online Examination</span><span><b>·</b></span><span>Class 10 · 11 · 12</span><span><b>·</b></span><span>Results · Notes · Tests</span><span><b>·</b></span>
+    <span>Kendriya Vidyalaya Sangathan</span><span><b>·</b></span><span>Central Board of Secondary Education</span><span><b>·</b></span><span>Online Examination</span><span><b>·</b></span><span>Class 10 · 11 · 12</span><span><b>·</b></span><span>Results · Notes · Tests</span><span><b>·</b></span>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker">About</div>
+      <h3>Central Board of Secondary Education</h3>
+      <p>Affiliations, examinations and everything about the board that conducts Class 10 and Class 12 final examinations every year.</p>
+    </div>
+    <div class="about-wrap">
+      <div class="about-img reveal">
+        <img src="tim-mossholder-WE_Kv_ZB1l0-unsplash.jpg" alt="Students studying">
+      </div>
+      <div class="about-txt reveal">
+        <h4>Affiliations</h4>
+        <p>CBSE affiliates all Kendriya Vidyalayas, all Jawahar Navodaya Vidyalayas, private schools, and most of the schools approved by the central government of India. There are 1,138 Kendriya Vidyalayas, 3,011 Government Schools, 16,741 Independent Schools, 595 Jawahar Navodaya Vidyalayas and 14 Central Tibetan Schools.</p>
+        <p>CBSE conducts the final examinations for Class 10 and Class 12 every year in the month of March. The results are announced by the end of May. The board earlier conducted the AIEEE examination, which was merged with the IIT-Joint Entrance Exam (JEE) in 2013 — the common examination is now called JEE (Main) and is conducted by the National Testing Agency.</p>
+        <p>CBSE also conducted AIPMT for admission to major medical colleges in India, and in 2014 the conduct of the National Eligibility Test was outsourced to CBSE — with the addition of NET in 2014, CBSE had become the largest exam conducting body in the world. On 10 November 2017, the Union Cabinet cleared a proposal for the creation of a National Testing Agency (NTA); beginning in 2018, various exams previously conducted by CBSE were transferred to the NTA, including NEET (UG), JEE Main and NET.</p>
+        <a class="btn btn-primary" href="https://www.cbse.gov.in/" target="_blank" rel="noopener">Visit CBSE Official Site →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FACULTY ================= -->
+<section id="faculty" style="padding-top:10px">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker">Kendriya Vidyalaya Sangathan</div>
+      <h3>Our Top Faculties</h3>
+      <p>The teachers behind our students' success.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card person reveal">
+        <div class="initial">IS</div>
+        <h4>Indrajit Sir</h4>
+        <div class="role">Physics Professor</div>
+        <p>PhD from BHU University in Computer Science. 20 years of experience in Physics.</p>
+      </div>
+      <div class="card person reveal">
+        <div class="initial">DD</div>
+        <h4>D.K. Das Sir</h4>
+        <div class="role">Chemistry Professor</div>
+        <p>25 years of great experience in Chemistry, with deep knowledge of Thermodynamics.</p>
+      </div>
+      <div class="card person reveal">
+        <div class="initial">SD</div>
+        <h4>S.K. Dubey Sir</h4>
+        <div class="role">Mathematician</div>
+        <p>Specialist in Calculus and Algebra. 15 years of great teaching experience.</p>
+      </div>
+      <div class="card person reveal">
+        <img class="avatar" src="IMG20201005150406.jpg" alt="Kartik Ranjan">
+        <h4>Kartik Ranjan</h4>
+        <div class="role">Student Developer</div>
+        <p>Class 12 B student, Kendriya Vidyalaya Kankarbagh. Builder of this Examination Management System.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ADMINISTRATION ================= -->
+<section style="padding-top:10px">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker">Administration</div>
+      <h3>School Leadership</h3>
+    </div>
+    <div class="grid grid-3">
+      <div class="card person reveal">
+        <div class="initial">VK</div>
+        <h4>Vijay Kumar</h4>
+        <div class="role">Principal</div>
+        <p>Telephone: 7070093670</p>
+      </div>
+      <div class="card person reveal">
+        <div class="initial">JS</div>
+        <h4>Jay Kumar Singh</h4>
+        <div class="role">Vice-Principal</div>
+        <p>Telephone: 7070706262</p>
+      </div>
+      <div class="card person reveal">
+        <div class="initial">SG</div>
+        <h4>Smt. Soma Ghosh</h4>
+        <div class="role">Assistant Commissioner</div>
+        <p>Telephone: 7070093671</p>
+      </div>
+    </div>
+    <div class="card reveal" style="margin-top:20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      <div class="initial" style="width:84px;height:84px;font-size:26px;margin:0">NC</div>
+      <div style="flex:1;min-width:260px">
+        <h4 style="font-size:18px;font-weight:800">Nidhi Chibber, IAS</h4>
+        <div class="role" style="color:var(--accent);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:4px 0 8px">Chairperson of CBSE</div>
+        <p style="color:var(--muted);font-size:14.5px">Nidhi Chibber, IAS, a senior IAS officer, has been appointed as the new Chairperson of the Central Board of Secondary Education (CBSE). The order for her appointment was issued by the Ministry of Personnel. She is a 1994-batch Indian Administrative Service officer of the Chhattisgarh cadre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAMPUS VIDEO ================= -->
+<section style="padding-top:10px">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker">Campus Life</div>
+      <h3>Kendriya Vidyalaya Moments</h3>
+    </div>
+    <div class="video-wrap reveal">
+      <video src="10000000_521510423426350_3389676347386865864_n_compressed.mp4" controls muted loop playsinline></video>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOTES ================= -->
+<section id="notes" style="padding-top:10px">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker">Study Material</div>
+      <h3>Notes</h3>
+      <p>A brief record of something written down to assist the memory or for future reference. Chapter-wise NCERT notes for every class.</p>
+    </div>
+    <div class="class-label reveal">Class 10</div>
+    <div class="grid grid-4">
+      <a class="card link-card reveal" href="https://www.selfstudys.com/books/ncert-notes/english/class-10th/maths/1474" target="_blank" rel="noopener"><div><b>Mathematics</b><span>NCERT Notes · Class 10</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://www.selfstudys.com/books/ncert-notes/english/class-10th/science/1475" target="_blank" rel="noopener"><div><b>Science</b><span>NCERT Notes · Class 10</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://www.selfstudys.com/books/ncert-notes/english/class-10th/social-science/1698" target="_blank" rel="noopener"><div><b>Social Science</b><span>NCERT Notes · Class 10</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://www.selfstudys.com/books/ncert-notes/english/class-10th/english-communicative/1697" target="_blank" rel="noopener"><div><b>English</b><span>NCERT Notes · Class 10</span></div><div class="arrow">→</div></a>
+    </div>
+    <div class="class-label reveal">Class 11</div>
+    <div class="grid grid-4">
+      <a class="card link-card reveal" href="https://www.selfstudys.com/books/ncert-notes/english/class-11th/maths/1471" target="_blank" rel="noopener"><div><b>Mathematics</b><span>NCERT Notes · Class 11</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://www.selfstudys.com/books/ncert-notes/english/class-11th/physics/1472" target="_blank" rel="noopener"><div><b>Physics</b><span>NCERT Notes · Class 11</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://www.selfstudys.com/books/ncert-notes/english/class-11th/chemistry/1468" target="_blank" rel="noopener"><div><b>Chemistry</b><span>NCERT Notes · Class 11</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://www.selfstudys.com/books/ncert-notes/english/class-11th/english/18585" target="_blank" rel="noopener"><div><b>English</b><span>NCERT Notes · Class 11</span></div><div class="arrow">→</div></a>
+    </div>
+    <div class="class-label reveal">Class 12</div>
+    <div class="grid grid-4">
+      <a class="card link-card reveal" href="https://www.selfstudys.com/books/ncert-notes/english/class-12th/maths/1012" target="_blank" rel="noopener"><div><b>Mathematics</b><span>NCERT Notes · Class 12</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://www.selfstudys.com/books/ncert-notes/english/class-12th/physics/1464" target="_blank" rel="noopener"><div><b>Physics</b><span>NCERT Notes · Class 12</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://www.selfstudys.com/books/ncert-notes/english/class-12th/chemistry/1462" target="_blank" rel="noopener"><div><b>Chemistry</b><span>NCERT Notes · Class 12</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://www.selfstudys.com/books/ncert-notes/english/class-12th/english-core/1677" target="_blank" rel="noopener"><div><b>English</b><span>NCERT Notes · Class 12</span></div><div class="arrow">→</div></a>
+    </div>
+    <div style="text-align:center;margin-top:26px" class="reveal">
+      <a class="btn btn-ghost" href="https://github.com/googlekartik/online-examination-system/raw/main/New%20Microsoft%20Word%20Document.docx" target="_blank" rel="noopener">Download Notes Document ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ONLINE TESTS ================= -->
+<section id="tests" style="padding-top:10px">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker">Online Examination</div>
+      <h3>Online Tests</h3>
+      <p>Attempt subject-wise online tests. Click a test to open it.</p>
+    </div>
+    <div class="class-label reveal">Class 10</div>
+    <div class="grid grid-3">
+      <a class="card link-card reveal" href="https://docs.google.com/forms/d/18wGBrplf_Zbj18XidqlJdJlvarCUMJgntC5zisvUTRA/viewform" target="_blank" rel="noopener"><div><b>Math Test</b><span>Class 10 · Online Test</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://docs.google.com/forms/d/14lzmlqMEKXcyYjcLMyOxVLYzLY3ld5xH3Cc4E0t1N44/viewform" target="_blank" rel="noopener"><div><b>Science Test</b><span>Class 10 · Online Test</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://docs.google.com/forms/d/1FMwkdxJdZrEZH9cnySsstq78vPKJYLx-ye1ti-jEHX4/viewform" target="_blank" rel="noopener"><div><b>Social Science Test</b><span>Class 10 · Online Test</span></div><div class="arrow">→</div></a>
+    </div>
+    <div class="class-label reveal">Class 11</div>
+    <div class="grid grid-3">
+      <a class="card link-card reveal" href="https://docs.google.com/forms/d/e/1FAIpQLScYVOQz94CMQ1pEM7BzogxcBhkeYmkBPvO98o953pPlc7lM1g/viewform?usp=sf_link" target="_blank" rel="noopener"><div><b>Math Test</b><span>Class 11 · Online Test</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://docs.google.com/forms/d/e/1FAIpQLSeGCNYf6wWVCrebEYI2xQIlviz7bHzjQw9s0NUQCc8WeH9dYA/viewform?usp=sf_link" target="_blank" rel="noopener"><div><b>Physics Test</b><span>Class 11 · Online Test</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://docs.google.com/forms/d/e/1FAIpQLSemSsgHe0-GdQo2GkItwitwMtCsd93-qLbsKthpOFFLs9qYoA/viewform?usp=sf_link" target="_blank" rel="noopener"><div><b>Chemistry Test</b><span>Class 11 · Online Test</span></div><div class="arrow">→</div></a>
+    </div>
+    <div class="class-label reveal">Class 12</div>
+    <div class="grid grid-3">
+      <a class="card link-card reveal" href="https://docs.google.com/forms/d/e/1FAIpQLScZsHJgKFxiaAtvC-QIFO8exyeNzITWT5-WuMovK1sGAbmTQw/viewform?usp=sf_link" target="_blank" rel="noopener"><div><b>Math Test</b><span>Class 12 · Online Test</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://docs.google.com/forms/d/e/1FAIpQLSdk61hpDwyOgFLClswdxDPFl2s4GjcH6e5DZBmES0k-8hIA1w/viewform?usp=sf_link" target="_blank" rel="noopener"><div><b>Physics Test</b><span>Class 12 · Online Test</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://docs.google.com/forms/d/e/1FAIpQLSck_8jckybLYVSLHnX3gEwFuKAJ5oGYjr-Jzt7uhr18Q_8vbg/viewform?usp=sf_link" target="_blank" rel="noopener"><div><b>Chemistry Test</b><span>Class 12 · Online Test</span></div><div class="arrow">→</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results" style="padding-top:10px">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker">Board Results</div>
+      <h3>Check Your Result</h3>
+      <p>Official CBSE results portal — Class 10 and Class 12 results are announced by the end of May.</p>
+    </div>
+    <div class="grid grid-3">
+      <a class="card link-card reveal" href="https://cbseresults.nic.in/" target="_blank" rel="noopener"><div><b>Class 10 Result</b><span>cbseresults.nic.in</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://cbseresults.nic.in/" target="_blank" rel="noopener"><div><b>Class 11 Result</b><span>cbseresults.nic.in</span></div><div class="arrow">→</div></a>
+      <a class="card link-card reveal" href="https://cbseresults.nic.in/" target="_blank" rel="noopener"><div><b>Class 12 Result</b><span>cbseresults.nic.in</span></div><div class="arrow">→</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section id="team" style="padding-top:10px">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker">The Builders</div>
+      <h3>Our Team</h3>
+      <p>All the members on this project.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card person reveal">
+        <img class="avatar" src="IMG20201005150406.jpg" alt="Kartik Ranjan">
+        <h4>Kartik Ranjan</h4><div class="role">Founder</div>
+      </div>
+      <div class="card person reveal">
+        <img class="avatar" src="IMG20201005150406.jpg" alt="Kartik Ranjan">
+        <h4>Kartik Ranjan</h4><div class="role">Software Engineer</div>
+      </div>
+      <div class="card person reveal">
+        <img class="avatar" src="298637431_1196406677591022_6110258137641194286_n himanshu.jpg" alt="Himanshu Raj">
+        <h4>Himanshu Raj</h4><div class="role">UI Designer</div>
+      </div>
+      <div class="card person reveal">
+        <img class="avatar" src="WhatsApp Image 2022-12-01 at 08.28.52 (1).jpeg" alt="Manish Kumar">
+        <h4>Manish Kumar</h4><div class="role">DevOps</div>
+      </div>
+      <div class="card person reveal">
+        <img class="avatar" src="IMG20220121161558.jpg" alt="Sujal Kumar">
+        <h4>Sujal Kumar</h4><div class="role">CTO</div>
+      </div>
+      <div class="card person reveal">
+        <img class="avatar" src="WhatsApp Image 2022-12-01 at 9.47.18 AM.jpg" alt="Ayush Anand">
+        <h4>Ayush Anand</h4><div class="role">UX Researcher</div>
+      </div>
+      <div class="card person reveal">
+        <img class="avatar" src="WhatsApp Image 2023-01-12 at 8.15.03 PM.jpg" alt="Gaurav Kumar">
+        <h4>Gaurav Kumar</h4><div class="role">QA Engineer</div>
+      </div>
+      <div class="card person reveal">
+        <img class="avatar" src="833633b0-4d73-446b-a006-56ea0248049b.jpg" alt="Anshu Raj">
+        <h4>Anshu Raj</h4><div class="role">System</div>
+      </div>
+      <div class="card person reveal">
+        <img class="avatar" src="IMG_20220706_001601_514.jpg" alt="Anjishnu Prakash">
+        <h4>Anjishnu Prakash</h4><div class="role">Product Manager</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEEDBACK ================= -->
+<section style="padding-top:10px">
+  <div class="container">
+    <div class="card reveal" style="text-align:center;padding:44px 26px">
+      <div class="kicker" style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)">Feedback</div>
+      <h3 style="font-size:28px;font-weight:800;margin:10px 0">Tell Us How We Did</h3>
+      <p style="color:var(--muted);max-width:520px;margin:0 auto 22px">Your feedback helps us improve the Examination Management System for every student.</p>
+      <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeRd3XvMcV9YaOYukgm5y_7J0KDh5qWXvXQBlza5gvTmy8K1Q/viewform?usp=sf_link" target="_blank" rel="noopener">Open Feedback Form →</a>
+      <p style="color:var(--muted);margin-top:18px;font-size:14px">Have a nice day. Thanks for visiting!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <div class="brand" style="margin-bottom:12px">
+          <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="KVS Logo">
+            <path d="M32 3 L56 10 V30 C56 45 46 55 32 61 C18 55 8 45 8 30 V10 Z" fill="#0b1220" stroke="#f59e0b" stroke-width="2.5"/>
+            <path d="M22 40 C26 37 29 36.5 32 38 C35 36.5 38 37 42 40 V26 C38 23.5 35 23 32 24.5 C29 23 26 23.5 22 26 Z" fill="#38bdf8" opacity=".9"/>
+            <circle cx="32" cy="19" r="3.2" fill="#f59e0b"/>
           </svg>
-        </button>
-            
-          <nav class="md:ml-auto md:mr-auto flex flex-wrap items-center text-base justify-center">
-            <a href="https://github.com/googlekartik/online-examination-system/raw/main/New%20Microsoft%20Word%20Document.docx" class="mr-5 hover:text-gray-900">Class 9</a>
-            <a href="https://resultsarchives.nic.in/cbseresults/cbseresults2021/class10/Class10th21.htm" class="mr-5 hover:text-gray-900">Class 10</a>
-            <a href="https://shikarpurbsf.kvs.ac.in/class-11-result-2020-21" class="mr-5 hover:text-gray-900">Class 11</a>
-            <a href="https://cbseresults.nic.in/class_xii_2023/ClassTwelfth_c_2023.htm" class="mr-5 hover:text-gray-900">Class 12</a>
-            </nav>
-      </header>
-
-
-      <section class="text-gray-600 body-font">
-        <div class="container mx-auto flex px-5 py-24 md:flex-row flex-col items-center">
-          <div class="lg:max-w-lg lg:w-full md:w-1/2 w-5/6 mb-10 md:mb-0">
-            <img class="object-cover object-center rounded" alt="hero" src="https://github.com/googlekartik/online-examination-system/blob/main/tim-mossholder-WE_Kv_ZB1l0-unsplash.jpg?raw=true">
-          </div>
-          <div class="lg:flex-grow md:w-1/2 lg:pl-24 md:pl-16 flex flex-col md:items-start md:text-left items-center text-center">
-            <h1 class="title-font sm:text-4xl text-3xl mb-4 font-medium text-gray-900">Central Board of Secondary Education
-              <br class="hidden lg:inline-block">Affiliations
-            </h1>
-            <p class="mb-8 leading-relaxed">CBSE affiliates all Kendriya Vidyalayas, all Jawahar Navodaya Vidyalayas, private schools, and most of the schools approved by central government of India. There are 1,138 Kendriya Vidyalayas, 3,011 Government Schools, 16,741 Independent Schools, 595 Jawahar Novodaya Vidyalayas and 14 Central Tibetan Schools.[6] She is a 1994 batch Indian Administrative Service officer of the Chhattisgarh cadre, is currently serving as the Additional Secretary in the Ministry of Heavy Industries.</p>
-            <div class="flex justify-center">
-              <button class="inline-flex text-white bg-indigo-500 border-0 py-2 px-6 focus:outline-none hover:bg-indigo-600 rounded text-lg">CLICK</button>
-              <button class="ml-4 inline-flex text-gray-700 bg-gray-100 border-0 py-2 px-6 focus:outline-none hover:bg-gray-200 rounded text-lg">HOME</button>
-            </div>
-          </div>
+          <h1>EXAMINATION MANAGEMENT SYSTEM<small>Kendriya Vidyalaya Sangathan · CBSE</small></h1>
         </div>
-      </section>
+        <p>Online examination, results and study material for Kendriya Vidyalaya students of Class 10, 11 and 12.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#home">Home</a>
+        <a href="#about">About CBSE</a>
+        <a href="#faculty">Faculties</a>
+        <a href="#notes">Notes</a>
+        <a href="#tests">Online Tests</a>
+        <a href="#team">Our Team</a>
+        <a href="https://www.cbse.gov.in/" target="_blank" rel="noopener">cbse.gov.in</a>
+        <a href="https://cbseresults.nic.in/" target="_blank" rel="noopener">Results</a>
+      </div>
+    </div>
+    <div class="copy">© 2022–2026 CBSE — Examination Management System · Kendriya Vidyalaya Sangathan · Built by Kartik Ranjan &amp; Team</div>
+  </div>
+</footer>
 
-      <hr>
-
-
-      <section class="text-gray-600 body-font">
-        <div class="container px-5 py-24 mx-auto">
-          <div class="flex flex-col text-center w-full mb-20">
-            <h2 class="text-xs text-indigo-500 tracking-widest font-medium title-font mb-1">OUR TOP FACALTIES </h2>
-            <h1 class="sm:text-3xl text-2xl font-medium title-font text-gray-900">KENDRIYA VIDYALAYA SANGATHAN</h1>
-          </div>
-          <div class="flex flex-wrap -m-4">
-            <div class="p-4 md:w-1/3">
-              <div class="flex rounded-lg h-full bg-gray-100 p-8 flex-col">
-                <div class="flex items-center mb-3">
-                  <div class="w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-indigo-500 text-white flex-shrink-0">
-                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-5 h-5" viewBox="0 0 24 24">
-                      <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-                    </svg>
-                  </div>
-                  <h2 class="text-gray-900 text-lg title-font font-medium">INDRAJIT SIR</h2>
-                </div>
-                <div class="flex-grow">
-                  <p class="leading-relaxed text-base">He is phd from  (BHU) university in CS . 20 year experience in physics subject .</p>
-                  <a class="mt-3 text-indigo-500 inline-flex items-center">cs professor 
-                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24">
-                      <path d="M5 12h14M12 5l7 7-7 7"></path>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="p-4 md:w-1/3">
-              <div class="flex rounded-lg h-full bg-gray-100 p-8 flex-col">
-                <div class="flex items-center mb-3">
-                  <div class="w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-indigo-500 text-white flex-shrink-0">
-                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-5 h-5" viewBox="0 0 24 24">
-                      <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-                      <circle cx="12" cy="7" r="4"></circle>
-                    </svg>
-                  </div>
-                  <h2 class="text-gray-900 text-lg title-font font-medium">D.K DAS SIR</h2>
-                </div>
-                <div class="flex-grow">
-                  <p class="leading-relaxed text-base">He is great experience in chemistry of 25 year. Much more knowledge about themodynamics .</p>
-                  <a class="mt-3 text-indigo-500 inline-flex items-center">chemistry professor 
-                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24">
-                      <path d="M5 12h14M12 5l7 7-7 7"></path>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="p-4 md:w-1/3">
-              <div class="flex rounded-lg h-full bg-gray-100 p-8 flex-col">
-                <div class="flex items-center mb-3">
-                  <div class="w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-indigo-500 text-white flex-shrink-0">
-                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-5 h-5" viewBox="0 0 24 24">
-                      <circle cx="6" cy="6" r="3"></circle>
-                      <circle cx="6" cy="18" r="3"></circle>
-                      <path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"></path>
-                    </svg>
-                  </div>
-                  <h2 class="text-gray-900 text-lg title-font font-medium">S.K DUBEY SIR</h2>
-                </div>
-                <div class="flex-grow">
-                  <p class="leading-relaxed text-base">Mathemation and specilist in calculus and algebra section. great experience of 15 year . </p>
-                  <a class="mt-3 text-indigo-500 inline-flex items-center">Mathemation
-                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24">
-                      <path d="M5 12h14M12 5l7 7-7 7"></path>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <hr>
-
-      <section class="text-gray-600 body-font">
-        <div class="container px-5 py-24 mx-auto flex flex-col">
-          <div class="lg:w-4/6 mx-auto">
-            <div class="rounded-lg h-64 overflow-hidden">
-              <img alt="content" class="object-cover object-center h-full w-full" src="https://images.pexels.com/photos/267586/pexels-photo-267586.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1">
-            </div>
-            <div class="flex flex-col sm:flex-row mt-10">
-              <div class="sm:w-1/3 text-center sm:pr-8 sm:py-8">
-                <div class="w-20 h-20 rounded-full inline-flex items-center justify-center bg-gray-200 text-gray-400">
-                  <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-10 h-10" viewBox="0 0 24 24">
-                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-                    <circle cx="12" cy="7" r="4"></circle>
-                  </svg>
-                </div>
-                <div class="flex flex-col items-center text-center justify-center">
-                  <h2 class="font-medium title-font mt-4 text-gray-900 text-lg">kartik ranjan</h2>
-                  <div class="w-12 h-1 bg-indigo-500 rounded mt-2 mb-4"></div>
-                  <p class="text-base">Class 12 B student kendriya vidyalaya kankarbagh</p>
-                </div>
-              </div>
-              <div class="sm:w-2/3 sm:pl-8 sm:py-8 sm:border-l border-gray-200 sm:border-t-0 border-t mt-4 pt-4 sm:mt-0 text-center sm:text-left">
-                <p class="leading-relaxed text-lg mb-4">CBSE conducts the final examinations for Class 10 and Class 12 every year in the month of March. The results are announced by the end of May.[7] The board earlier conducted the AIEEE Examination for admission to undergraduate courses in engineering and architecture in colleges across India, however the AIEEE exam was merged with the IIT-Joint Entrance Exam (JEE) in 2013. The common examination is now called JEE (Main) and is henceforth conducted by National Testing Agency.
-
-                  CBSE also conducted AIPMT (All India Pre Medical Test) for admission to major medical colleges in India. In 2014, the conduct of the National Eligibility Test for grant of junior research fellowship and eligibility for assistant professor in institutions of higher learning was outsourced to CBSE.[8]
-                  
-                  Apart from these tests, CBSE also conducts the Central Teacher Eligibility Test and the Class X optional proficiency test.[8] With the addition of NET in 2014, the CBSE had become the largest exam conducting body in the world.[8][9]
-                  
-                  On 10 November 2017, the Union Cabinet, chaired by Prime Minister Narendra Modi, cleared a proposal for creation of a National Testing Agency (NTA) serving as the premier autonomous body for conducting entrance examinations in the country. Beginning in 2018 various exams previously conducted by the CBSE were transferred to the NTA including National Eligibility cum Entrance Test (Undergraduate), Joint Entrance Examination  Main, National Eligibility Test, Central Universities Common Entrance Test and others.[10]</p>
-                <a href="" class="text-indigo-500 inline-flex items-center">Learn More
-                  <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24">
-                    <path d="M5 12h14M12 5l7 7-7 7"></path>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-   
-    
-    
-
-      <hr>
-
-      <section class="text-gray-600 body-font">
-        <div class="container px-5 py-24 mx-auto flex flex-wrap">
-          <div class="lg:w-1/2 w-full mb-10 lg:mb-0 rounded-lg overflow-hidden">
-            <video autoplay="" controls="" loop="" width="100%"
-            src="10000000_521510423426350_3389676347386865864_n_compressed.mp4" type="">
-          </div>
-          <div class="flex flex-col flex-wrap lg:py-6 -mb-10 lg:w-1/2 lg:pl-12 lg:text-left text-center">
-            <div class="flex flex-col mb-10 lg:items-start items-center">
-              <div class="w-12 h-12 inline-flex items-center justify-center rounded-full bg-indigo-100 text-indigo-500 mb-5">
-                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-6 h-6" viewBox="0 0 24 24">
-                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-                </svg>
-              </div>
-              <div class="flex-grow">
-                <h2 class="text-gray-900 text-lg title-font font-medium mb-3">PRINCIPAL</h2>
-                <p class="leading-relaxed text-base">vijay kumar</p>
-                <a class="mt-3 text-indigo-500 inline-flex items-center">Telephone number : 	7070093670
-                  <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24">
-                    <path d="M5 12h14M12 5l7 7-7 7"></path>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="flex flex-col mb-10 lg:items-start items-center">
-              <div class="w-12 h-12 inline-flex items-center justify-center rounded-full bg-indigo-100 text-indigo-500 mb-5">
-                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-6 h-6" viewBox="0 0 24 24">
-                  <circle cx="6" cy="6" r="3"></circle>
-                  <circle cx="6" cy="18" r="3"></circle>
-                  <path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"></path>
-                </svg>
-              </div>
-              <div class="flex-grow">
-                <h2 class="text-gray-900 text-lg title-font font-medium mb-3">VOICE - PRINCIPAL</h2>
-                <p class="leading-relaxed text-base">jay kumar singh</p>
-                <a class="mt-3 text-indigo-500 inline-flex items-center">Telephone number : 7070706262
-                  <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24">
-                    <path d="M5 12h14M12 5l7 7-7 7"></path>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="flex flex-col mb-10 lg:items-start items-center">
-              <div class="w-12 h-12 inline-flex items-center justify-center rounded-full bg-indigo-100 text-indigo-500 mb-5">
-                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-6 h-6" viewBox="0 0 24 24">
-                  <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-              </div>
-              <div class="flex-grow">
-                <h2 class="text-gray-900 text-lg title-font font-medium mb-3">Assistant Commissioner</h2>
-                <p class="leading-relaxed text-base">Smt. Soma Ghosh</p>
-                <a class="mt-3 text-indigo-500 inline-flex items-center">Telephone number : 7070093671
-                  <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24">
-                    <path d="M5 12h14M12 5l7 7-7 7"></path>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <hr>
-
-      <section class="text-gray-600 body-font">
-        <div class="container flex flex-wrap px-5 py-24 mx-auto items-center">
-          <div class="md:w-1/2 md:pr-12 md:py-8 md:border-r md:border-b-0 mb-10 md:mb-0 pb-10 border-b border-gray-200">
-            <h1 class="sm:text-3xl text-2xl font-medium title-font mb-2 text-gray-900">NOTES </h1>
-            <p class="leading-relaxed text-base"> A brief record of something written down to assist the memory or for future reference. notes, a record or outline of a speech, statement, testimony, etc., or of one's impressions of something.</p>
-            <a href="https://www.selfstudys.com/books/ncert-notes/english/class-12th" class="text-indigo-500 inline-flex items-center mt-4">Learn More
-              <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24">
-                <path d="M5 12h14M12 5l7 7-7 7"></path>
-              </svg>
-            </a>
-          </div>
-          <div class="flex flex-col md:w-1/2 md:pl-12">
-            <h2 class="title-font font-semibold text-gray-800 tracking-wider text-sm mb-3">NOTES</h2>
-            <nav class="flex flex-wrap list-none -mb-1">
-              <li class="lg:w-1/3 mb-1 w-1/2">
-                <a href="https://www.selfstudys.com/books/ncert-notes/english/class-11th/maths/1471" class="text-gray-600 hover:text-gray-800">class 11 math </a>
-              </li>
-              <li class="lg:w-1/3 mb-1 w-1/2">
-                <a href="https://www.selfstudys.com/books/ncert-notes/english/class-11th/physics/1472" class="text-gray-600 hover:text-gray-800">class 11 physics </a>
-              </li>
-              <li class="lg:w-1/3 mb-1 w-1/2">
-                <a href="https://www.selfstudys.com/books/ncert-notes/english/class-11th/chemistry/1468" class="text-gray-600 hover:text-gray-800">class 11 chemistry</a>
-              </li>
-              <li class="lg:w-1/3 mb-1 w-1/2">
-                <a href="https://www.selfstudys.com/books/ncert-notes/english/class-11th/english/18585" class="text-gray-600 hover:text-gray-800">class 11 english </a>
-              </li>
-              <li class="lg:w-1/3 mb-1 w-1/2">
-                <a href="https://www.selfstudys.com/books/ncert-notes/english/class-10th/maths/1474"  class="text-gray-600 hover:text-gray-800">class 10 math </a>
-              </li>
-              <li class="lg:w-1/3 mb-1 w-1/2">
-                <a href="https://www.selfstudys.com/books/ncert-notes/english/class-10th/science/1475" class="text-gray-600 hover:text-gray-800">class 10 science </a>
-              </li>
-              <li class="lg:w-1/3 mb-1 w-1/2">
-                <a href="https://www.selfstudys.com/books/ncert-notes/english/class-10th/social-science/1698" class="text-gray-600 hover:text-gray-800">class 10 social science</a>
-              </li>
-              <li class="lg:w-1/3 mb-1 w-1/2">
-                <a href="https://www.selfstudys.com/books/ncert-notes/english/class-10th/english-communicative/1697" class="text-gray-600 hover:text-gray-800">class 10 english </a>
-              </li>
-              <li class="lg:w-1/3 mb-1 w-1/2">
-                <a href="https://www.selfstudys.com/books/ncert-notes/english/class-12th/maths/1012" class="text-gray-600 hover:text-gray-800">class 12 maths </a>
-              </li>
-              <li class="lg:w-1/3 mb-1 w-1/2">
-                <a href="https://www.selfstudys.com/books/ncert-notes/english/class-12th/physics/1464" class="text-gray-600 hover:text-gray-800">class 12 physics </a>
-              </li>
-              <li class="lg:w-1/3 mb-1 w-1/2">
-                <a href="https://www.selfstudys.com/books/ncert-notes/english/class-12th/chemistry/1462" class="text-gray-600 hover:text-gray-800">class 12 chemistry </a>
-              </li>
-              <li class="lg:w-1/3 mb-1 w-1/2">
-                <a href="https://www.selfstudys.com/books/ncert-notes/english/class-12th/english-core/1677" class="text-gray-600 hover:text-gray-800">class 12 english </a>
-              </li>
-            </nav>
-          </div>
-        </div>
-      </section>
-
-      <hr>
-
-
-
-      
-      <section class="text-gray-600 body-font">
-        <div class="container px-5 py-24 mx-auto">
-          <div class="xl:w-1/2 lg:w-3/4 w-full mx-auto text-center">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="inline-block w-8 h-8 text-gray-400 mb-8" viewBox="0 0 975.036 975.036">
-              <path d="M925.036 57.197h-304c-27.6 0-50 22.4-50 50v304c0 27.601 22.4 50 50 50h145.5c-1.9 79.601-20.4 143.3-55.4 191.2-27.6 37.8-69.399 69.1-125.3 93.8-25.7 11.3-36.8 41.7-24.8 67.101l36 76c11.6 24.399 40.3 35.1 65.1 24.399 66.2-28.6 122.101-64.8 167.7-108.8 55.601-53.7 93.7-114.3 114.3-181.9 20.601-67.6 30.9-159.8 30.9-276.8v-239c0-27.599-22.401-50-50-50zM106.036 913.497c65.4-28.5 121-64.699 166.9-108.6 56.1-53.7 94.4-114.1 115-181.2 20.6-67.1 30.899-159.6 30.899-277.5v-239c0-27.6-22.399-50-50-50h-304c-27.6 0-50 22.4-50 50v304c0 27.601 22.4 50 50 50h145.5c-1.9 79.601-20.4 143.3-55.4 191.2-27.6 37.8-69.4 69.1-125.3 93.8-25.7 11.3-36.8 41.7-24.8 67.101l35.9 75.8c11.601 24.399 40.501 35.2 65.301 24.399z"></path>
-            </svg>
-            <p class="leading-relaxed text-lg">Nidhi Chibber, IAS, a senior IAS officer has been appointed as the new chairperson of the Central Board of Secondary Education (CBSE). The order for her appointment was issued by the Ministry of Personnel.</p>
-            <span class="inline-block h-1 w-10 rounded bg-indigo-500 mt-8 mb-6"></span>
-            <h2 class="text-gray-900 font-medium title-font tracking-wider text-sm">Nidhi Chibber, IAS</h2>
-            <p class="text-gray-500">CHAIRPERSON OF CBSE</p>
-          </div>
-        </div>
-      </section>
-
-      <hr>
-
-
-      <section class="text-gray-600 body-font">
-        <div class="container px-5 py-24 mx-auto">
-          <div class="flex flex-col text-center w-full mb-20">
-            <h1 class="sm:text-3xl text-2xl font-medium title-font mb-4 text-gray-900">Our Team</h1>
-            <p class="lg:w-2/3 mx-auto leading-relaxed text-base">All the member on this project . </p>
-          </div>
-          <div class="flex flex-wrap -m-2">
-            <div class="p-2 lg:w-1/3 md:w-1/2 w-full">
-              <div class="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <img alt="team" class="w-16 h-16 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4" src="https://raw.githubusercontent.com/googlekartik/online-examination-system/5d0371bf69dc7c55ab81305ffdccf280a9d5422d/IMG20201005150406.jpg">
-                <div class="flex-grow">
-                  <h2 class="text-gray-900 title-font font-medium">KARTIK RANJAN</h2>
-                  <p class="text-gray-500">Founder</p>
-                </div>
-              </div>
-            </div>
-            <div class="p-2 lg:w-1/3 md:w-1/2 w-full">
-              <div class="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <img alt="team" class="w-16 h-16 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4" src="https://raw.githubusercontent.com/googlekartik/online-examination-system/5d0371bf69dc7c55ab81305ffdccf280a9d5422d/IMG20201005150406.jpg">
-                <div class="flex-grow">
-                  <h2 class="text-gray-900 title-font font-medium">KARTIK RANJAN</h2>
-                  <p class="text-gray-500">Software Engineer</p>
-                </div>
-              </div>
-            </div>
-            <div class="p-2 lg:w-1/3 md:w-1/2 w-full">
-              <div class="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <img alt="team" class="w-16 h-16 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4" src="https://github.com/googlekartik/online-examination-system/blob/main/298637431_1196406677591022_6110258137641194286_n%20himanshu.jpg?raw=true">
-                <div class="flex-grow">
-                  <h2 class="text-gray-900 title-font font-medium">HIMANSHU RAJ</h2>
-                  <p class="text-gray-500">UI Designer</p>
-                </div>
-              </div>
-            </div>
-            <div class="p-2 lg:w-1/3 md:w-1/2 w-full">
-              <div class="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <img alt="team" class="w-16 h-16 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4" src="https://raw.githubusercontent.com/googlekartik/online-examination-system/5d0371bf69dc7c55ab81305ffdccf280a9d5422d/WhatsApp%20Image%202022-12-01%20at%2008.28.52%20(1).jpeg">
-                <div class="flex-grow">
-                  <h2 class="text-gray-900 title-font font-medium">MANISH KUMAR</h2>
-                  <p class="text-gray-500">DevOps</p>
-                </div>
-              </div>
-            </div>
-            <div class="p-2 lg:w-1/3 md:w-1/2 w-full">
-              <div class="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <img alt="team" class="w-16 h-16 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4" src="https://raw.githubusercontent.com/googlekartik/online-examination-system/5d0371bf69dc7c55ab81305ffdccf280a9d5422d/IMG20220121161558.jpg">
-                <div class="flex-grow">
-                  <h2 class="text-gray-900 title-font font-medium">SUJAL KUMAR</h2>
-                  <p class="text-gray-500">CTO</p>
-                </div>
-              </div>
-            </div>
-            <div class="p-2 lg:w-1/3 md:w-1/2 w-full">
-              <div class="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <img alt="team" class="w-16 h-16 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4" src="https://raw.githubusercontent.com/googlekartik/online-examination-system/ee1829cd6b9dd5b99ed63999b144afd7f6242a45/WhatsApp%20Image%202022-12-01%20at%209.47.18%20AM.jpg">
-                <div class="flex-grow">
-                  <h2 class="text-gray-900 title-font font-medium">AYUSH ANAND</h2>
-                  <p class="text-gray-500">UX Researcher</p>
-                </div>
-              </div>
-            </div>
-            <div class="p-2 lg:w-1/3 md:w-1/2 w-full">
-              <div class="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <img alt="team" class="w-16 h-16 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4" src="https://raw.githubusercontent.com/googlekartik/online-examination-system/6d04c512814863d6ea6835eefa23e3bcc32dba51/WhatsApp%20Image%202023-01-12%20at%208.15.03%20PM.jpg">
-                <div class="flex-grow">
-                  <h2 class="text-gray-900 title-font font-medium">GAURAV KUMAR</h2>
-                  <p class="text-gray-500">QA Engineer</p>
-                </div>
-              </div>
-            </div>
-            <div class="p-2 lg:w-1/3 md:w-1/2 w-full">
-              <div class="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <img alt="team" class="w-16 h-16 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4" src="https://raw.githubusercontent.com/googlekartik/online-examination-system/5d0371bf69dc7c55ab81305ffdccf280a9d5422d/833633b0-4d73-446b-a006-56ea0248049b.jpg">
-                <div class="flex-grow">
-                  <h2 class="text-gray-900 title-font font-medium">ANSHU RAJ</h2>
-                  <p class="text-gray-500">System</p>
-                </div>
-              </div>
-            </div>
-            <div class="p-2 lg:w-1/3 md:w-1/2 w-full">
-              <div class="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <img alt="team" class="w-16 h-16 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4" src="https://raw.githubusercontent.com/googlekartik/online-examination-system/5d0371bf69dc7c55ab81305ffdccf280a9d5422d/IMG_20220706_001601_514.jpg">
-                <div class="flex-grow">
-                  <h2 class="text-gray-900 title-font font-medium">ANJISHNU PRAKASH</h2>
-                  <p class="text-gray-500">Product Manager</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <hr>
-
-
-
-      <footer class="text-gray-600 body-font">
-        <div class="container px-5 py-24 mx-auto">
-          <div class="flex flex-wrap md:text-left text-center order-first">
-            <div class="lg:w-1/4 md:w-1/2 w-full px-4">
-              <h2 class="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">CLASS 10</h2>
-              <nav class="list-none mb-10">
-                <li>
-                  <a href="https://docs.google.com/forms/d/18wGBrplf_Zbj18XidqlJdJlvarCUMJgntC5zisvUTRA/edit" class="text-gray-600 hover:text-gray-800">MATH TEST </a>
-                </li>
-                <li>
-                  <a href="https://docs.google.com/forms/d/14lzmlqMEKXcyYjcLMyOxVLYzLY3ld5xH3Cc4E0t1N44/edit" class="text-gray-600 hover:text-gray-800">SCIENCE TEST</a>
-                </li>
-                <li>
-                  <a href="https://docs.google.com/forms/d/1FMwkdxJdZrEZH9cnySsstq78vPKJYLx-ye1ti-jEHX4/edit" class="text-gray-600 hover:text-gray-800">SOCIAL SCIENCE TEST</a>
-                </li>
-              </nav>
-            </div>
-            <div class="lg:w-1/4 md:w-1/2 w-full px-4">
-              <h2 class="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">CLASS 11</h2>
-              <nav class="list-none mb-10">
-                <li>
-                  <a href="https://docs.google.com/forms/d/e/1FAIpQLScYVOQz94CMQ1pEM7BzogxcBhkeYmkBPvO98o953pPlc7lM1g/viewform?usp=sf_link" class="text-gray-600 hover:text-gray-800">MATH TEST</a>
-                </li>
-                <li>
-                  <a href="https://docs.google.com/forms/d/e/1FAIpQLSeGCNYf6wWVCrebEYI2xQIlviz7bHzjQw9s0NUQCc8WeH9dYA/viewform?usp=sf_link" class="text-gray-600 hover:text-gray-800">PHYSICS TEST</a>
-                </li>
-                <li>
-                  <a href="https://docs.google.com/forms/d/e/1FAIpQLSemSsgHe0-GdQo2GkItwitwMtCsd93-qLbsKthpOFFLs9qYoA/viewform?usp=sf_link" class="text-gray-600 hover:text-gray-800">CHIMISTRY TEST</a>
-                </li>
-              </nav>
-            </div>
-            <div class="lg:w-1/4 md:w-1/2 w-full px-4">
-              <h2 class="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">CLASS 12</h2>
-              <nav class="list-none mb-10">
-                <li>
-                  <a href="https://docs.google.com/forms/d/e/1FAIpQLScZsHJgKFxiaAtvC-QIFO8exyeNzITWT5-WuMovK1sGAbmTQw/viewform?usp=sf_link" class="text-gray-600 hover:text-gray-800">MATH TEST</a>
-                </li>
-                <li>
-                  <a href="https://docs.google.com/forms/d/e/1FAIpQLSdk61hpDwyOgFLClswdxDPFl2s4GjcH6e5DZBmES0k-8hIA1w/viewform?usp=sf_link" class="text-gray-600 hover:text-gray-800">PHYSICS TEST</a>
-                </li>
-                <li>
-                  <a href="https://docs.google.com/forms/d/e/1FAIpQLSck_8jckybLYVSLHnX3gEwFuKAJ5oGYjr-Jzt7uhr18Q_8vbg/viewform?usp=sf_link" class="text-gray-600 hover:text-gray-800">CHEMISTRY TEST</a>
-                </li>
-              </nav>
-            </div>
-            <div class="lg:w-1/4 md:w-1/2 w-full px-4">
-              <h2 class="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">FEEDBACK FORM </h2>
-              <div class="flex xl:flex-nowrap md:flex-nowrap lg:flex-wrap flex-wrap justify-center items-end md:justify-start">
-                <div class="relative w-40 sm:w-auto xl:mr-4 lg:mr-0 sm:mr-4 mr-2">
-                  <label for="footer-field" class="leading-7 text-sm text-gray-600">NAME</label>
-                  <input type="text" id="footer-field" name="footer-field" class="w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:bg-transparent focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out">
-                </div>
-                <button 
-                         class="md:ml-auto md:mr-auto flex flex-wrap items-center text-base justify-center">
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeRd3XvMcV9YaOYukgm5y_7J0KDh5qWXvXQBlza5gvTmy8K1Q/viewform?embedded=true"
-                        
-                        
-                        class="lg:mt-2 xl:mt-0 flex-shrink-0 inline-flex text-white bg-indigo-500 border-0 py-2 px-6 focus:outline-none hover:bg-indigo-600 rounded">CLICK <a> </button>
-                     
-              <p class="text-gray-500 text-sm mt-2 md:text-left text-center">Have a nice day .
-                <br class="lg:block hidden">THANKS FOR WISIT
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-gray-100">
-          <div class="container px-5 py-6 mx-auto flex items-center sm:flex-row flex-col">
-            <a class="flex title-font font-medium items-center md:justify-start justify-center text-gray-1600">
-              <svg xmlns="https://www.cbse.gov.in/" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-10 h-10 text-white p-2 bg-indigo-500 rounded-full" viewBox="0 0 24 24">
-                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
-              </svg>
-              <span class="ml-3 text-xl">EXAMINATION MANEGEMENT SYSTEM </span>
-            </a>
-            <p class="text-sm text-gray-500 sm:ml-6 sm:mt-0 mt-4">© 2022 CBSE —
-              <a href="https://www.cbse.gov.in/" rel="noopener noreferrer" class="text-gray-600 ml-1" target="_blank">@cbse.com </a>
-            </p>
-            <span class="inline-flex sm:ml-auto sm:mt-0 mt-4 justify-center sm:justify-start">
-              <a class="text-gray-500">
-                <svg fill="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-5 h-5" viewBox="0 0 24 24">
-                  <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
-                </svg>
-              </a>
-              <a class="ml-3 text-gray-500">
-                <svg fill="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-5 h-5" viewBox="0 0 24 24">
-                  <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path>
-                </svg>
-              </a>
-              <a class="ml-3 text-gray-500">
-                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-5 h-5" viewBox="0 0 24 24">
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"></path>
-                </svg>
-              </a>
-              <a class="ml-3 text-gray-500">
-                <svg fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="0" class="w-5 h-5" viewBox="0 0 24 24">
-                  <path stroke="none" d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
-                  <circle cx="4" cy="4" r="2" stroke="none"></circle>
-                </svg>
-              </a>
-            </span>
-          </div>
-        </div>
-      </footer>
-
-
-    
+<script>
+  // Scroll-reveal animations
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (i % 4) * 70 + 'ms';
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 </body>
-
-
 </html>
